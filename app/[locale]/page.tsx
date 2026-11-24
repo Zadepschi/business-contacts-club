@@ -91,6 +91,14 @@ export async function generateMetadata({
       description,
       locale: locale === "ru" ? "ru_RU" : "en_US",
       url: canonical,
+      images: [
+    {
+      url: "/BBCbot.jpg",
+      width: 1200,
+      height: 630,
+      alt: "Brooklyn Business Club",
+    },
+  ],
     },
   };
 }

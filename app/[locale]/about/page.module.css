@@ -132,12 +132,14 @@
 }
 
 .noteMark {
-  flex: 0 0 auto;
+  display: inline;
+  position: static;
   color: #bd9454;
   font-family: Georgia, serif;
   font-size: 28px;
   font-weight: 700;
-  line-height: 0.8;
+  line-height: 1;
+  vertical-align: baseline;
 }
 
 .closingQuote {
@@ -298,5 +300,77 @@
   .noteBandInner p {
     font-size: 17px;
     line-height: 1.55;
+  }
+}
+
+
+/* Информационный блок об участии */
+
+.membershipSection {
+  padding-top: 12px;
+  padding-bottom: 38px;
+}
+
+.membershipInfo {
+  max-width: 100%;
+  padding: 27px 32px 29px;
+  background: var(--cream);
+  border-left: 3px solid #bd9454;
+}
+
+.membershipLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #a17b43;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.membershipLabel span {
+  width: 20px;
+  height: 1px;
+  background: #bd9454;
+}
+
+.membershipInfo h2 {
+  max-width: 680px;
+  margin: 0 0 12px;
+  color: #202a34;
+  font-size: clamp(22px, 2.5vw, 29px);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.membershipInfo p {
+  max-width: 900px;
+  margin: 0;
+  color: #46515b;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 760px) {
+  .membershipSection {
+    padding-top: 8px;
+    padding-bottom: 30px;
+  }
+
+  .membershipInfo {
+    padding: 21px 19px 23px;
+  }
+
+  .membershipInfo h2 {
+    font-size: 22px;
+  }
+
+  .membershipInfo p {
+    font-size: 14px;
+    line-height: 1.7;
   }
 }

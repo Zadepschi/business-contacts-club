@@ -52,6 +52,19 @@ export default async function AboutPage() {
         <p className={styles.pageLead}>{t("lead")}</p>
       </section>
 
+     <section className={`container ${styles.membershipSection}`}>
+  <div className={styles.membershipInfo}>
+    <div className={styles.membershipLabel}>
+      <span />
+      {t("membership.label")}
+    </div>
+
+    <h2>{t("membership.title")}</h2>
+
+    <p>{t("membership.text")}</p>
+  </div>
+</section>
+
       <section className={`container ${styles.activitySection}`}>
         <div className={styles.sectionHeading}>
           <div>
