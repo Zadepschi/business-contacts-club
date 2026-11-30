@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       {
         url: ruUrl,
         changeFrequency: frequency,
-        priority: Math.max(priority - 0.1, 0.3),
+        priority: Number(Math.max(priority - 0.1, 0.3).toFixed(1)),
         alternates: { languages },
       },
     ];

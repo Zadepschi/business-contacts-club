@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Date: Wed, 25 Nov 2026 08:27:41 GMT
+Content-Type: application/xml
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: public, max-age=0, must-revalidate
+Vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Next-Url, X-Vinext-Interception-Context, X-Vinext-Interception-Id, X-Vinext-Mounted-Slots, X-Vinext-Rsc-Render-Mode, X-Vinext-Rsc-State-Fingerprint
+X-Vinext-Cache: HIT
+x-nextjs-cache: HIT
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=s59L6jCkae1kX2OS4vTob8OPly4jd294rxizDNJnZb7BTWOtBOkXQKR0Saug2H2lD8bvQcYa8ZatDq5zlTCy2n1WR%2F1GGs%2Bw4F%2BYwTtUmGmXiS4IyTY1sbiTcN6i%2FQtTyFWi1bOdBOU%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a5ff46902bf055db-MXP
+alt-svc: h3=":443"; ma=86400
+
