@@ -152,8 +152,21 @@ export default async function BusinessInAmericaPage({
 
           <ul className={styles.audienceList}>
             {audienceItems.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
+  <li key={item}>
+    <span className={styles.audienceArrow} aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="M5 19L19 5M8 5H19V16"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+    {item}
+  </li>
+))}
           </ul>
         </div>
       </section>

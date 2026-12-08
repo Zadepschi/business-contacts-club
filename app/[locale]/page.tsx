@@ -253,7 +253,22 @@ export default async function HomePage() {
 
           <div className={styles.benefitsGrid}>
             <article className={styles.feature}>
-              <span className={styles.featureIcon}>↗</span>
+              <span className={styles.featureIcon}>
+  <svg
+    className={styles.featureArrowSvg}
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M5 19L19 5M8 5H19V16"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+</span>
               <h3>{t("benefits.connections.title")}</h3>
               <p>{t("benefits.connections.text")}</p>
             </article>
