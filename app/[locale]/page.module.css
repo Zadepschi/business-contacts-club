@@ -437,12 +437,23 @@
   width: 65px;
   height: 65px;
   margin-bottom: 20px;
+
+  color: #efc35e;
+  background: transparent;
   border: 1px solid rgba(232, 190, 97, 0.6);
   border-radius: 50%;
-  color: #efc35e;
+
   font-size: 34px;
+  line-height: 1;
+  box-shadow: none;
+  appearance: none;
 }
 
+.feature:first-child .featureIcon {
+  color: #efc35e;
+  background: transparent;
+  border-color: rgba(232, 190, 97, 0.6);
+}
 .feature h3 {
   margin: 0 0 13px;
   color: #fff;

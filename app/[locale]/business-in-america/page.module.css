@@ -243,7 +243,22 @@
   position: absolute;
   top: 0;
   left: 0;
-  color: #e2c58e;
+
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+
+  color: #e2c58e !important;
+  background: transparent !important;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+
   content: "↗";
 }
 
