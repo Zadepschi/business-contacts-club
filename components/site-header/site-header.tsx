@@ -36,12 +36,9 @@ export function SiteHeader() {
     </Link>
   );
 
+  // Home убран: переход на главную выполняется через логотип.
+
   const navigationItems = [
-    {
-      href: "/" as const,
-      label: t("home"),
-      active: pathname === "/",
-    },
     {
       href: "/about" as const,
       label: t("about"),
@@ -111,7 +108,9 @@ export function SiteHeader() {
               }`}
               onClick={() => setIsMenuOpen((prev) => !prev)}
               aria-label={
-                isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+                isMenuOpen
+                  ? "Close navigation menu"
+                  : "Open navigation menu"
               }
               aria-expanded={isMenuOpen}
               aria-controls="main-navigation"
