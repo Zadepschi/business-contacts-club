@@ -281,19 +281,21 @@
 .closingQuote {
   color: #bd9454;
   font-family: Georgia, serif;
-  font-size: 38px;
+  font-size: 25px;
   font-weight: 700;
-  line-height: 0.9;
+  line-height: 1;
 }
 
 .noteMark {
   flex: 0 0 auto;
+  margin-top: 3px;
 }
 
 .closingQuote {
   display: inline;
-  margin-left: 4px;
+  margin-left: 5px;
   vertical-align: baseline;
+  white-space: nowrap;
 }
 
 .noteBandInner p {
@@ -533,5 +535,17 @@
 
   .joinButton::before {
     animation: none;
+  }
+}
+
+
+@media (max-width: 650px) {
+  .noteMark,
+  .closingQuote {
+    font-size: 23px;
+  }
+
+  .noteMark {
+    margin-top: 2px;
   }
 }

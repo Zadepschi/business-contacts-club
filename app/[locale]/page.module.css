@@ -81,7 +81,47 @@
 .hero h1 span {
   display: block;
   margin-top: 4px;
-  color: #f3c75e;
+
+  background: linear-gradient(
+    110deg,
+    #d6a044 0%,
+    #f8df9b 20%,
+    #fff4cf 35%,
+    #d6a044 50%,
+    #f8df9b 65%,
+    #d6a044 80%,
+    #fff0bd 100%
+  );
+
+  background-size: 200% 100%;
+  background-position: 100% 50%;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: goldShimmer 8s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  50% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 span {
+    animation: none;
+  }
 }
 
 .heroLead {
@@ -234,17 +274,27 @@
 
 .cardBadge {
   display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  min-height: 34px;
-  padding: 5px 19px;
-  border-radius: 30px;
-  color: #101d2b;
-  background: linear-gradient(110deg, #f1c766, #ffdf93);
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1.3;
+  padding: 8px 16px;
+
+  color: #f3dfb6;
+  background: transparent;
+  border: 1px solid rgba(218, 184, 119, 0.8);
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.cardBadge svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  color: #e2c58e;
 }
 
 .cardBadge svg {
@@ -428,6 +478,11 @@
   border: 1px solid rgba(226, 197, 142, 0.6);
   border-radius: 50%;
   box-shadow: none;
+
+  /* Возвращаем прежний размер символов */
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
 }
 
 .featureArrowSvg {

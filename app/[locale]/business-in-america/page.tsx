@@ -172,21 +172,22 @@ export default async function BusinessInAmericaPage({
       </section>
 
       <section className={styles.noteBand}>
-        <div className={`container ${styles.noteBandInner}`}>
-          <span className={styles.noteMark} aria-hidden="true">
-            “
-          </span>
-          <p>
-            {t("quote")}
-            <span
-              className={styles.closingQuote}
-              aria-hidden="true"
-            >
-              ”
-            </span>
-          </p>
-        </div>
-      </section>
+  <div className={`container ${styles.noteBandInner}`}>
+    <span className={styles.noteMark} aria-hidden="true">
+      “
+    </span>
+
+    <p>
+      {t("quote")}
+      <span
+        className={styles.closingQuote}
+        aria-hidden="true"
+      >
+        ”
+      </span>
+    </p>
+  </div>
+</section>
 
       <section className={`container ${styles.ctaSection}`}>
         <div className={styles.ctaContent}>
