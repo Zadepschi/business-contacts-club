@@ -16,7 +16,7 @@ const socialLinks = {
   whatsapp: "https://wa.me/16466067303",
   facebook:
     process.env.NEXT_PUBLIC_FACEBOOK_GROUP_URL ||
-    "https://www.facebook.com/groups/1549833390202202",
+  "https://www.facebook.com/groups/businesspartnersusa",
 };
 
 export async function generateMetadata({

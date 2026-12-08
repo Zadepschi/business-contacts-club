@@ -6,48 +6,11 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import styles from "./page.module.css";
 
-const facebookUrl =
-  process.env.NEXT_PUBLIC_FACEBOOK_GROUP_URL ||
-  "https://www.facebook.com/groups/1549833390202202";
+const businessGroupUrl =
+  "https://www.facebook.com/groups/businesspartnersusa";
 
-function ArrowUpRight() {
-  return (
-    <svg
-      className={styles.arrowIcon}
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M5 19L19 5M8 5H19V16"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ArrowRight() {
-  return (
-    <svg
-      className={styles.arrowIcon}
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M4 12H20M13 5L20 12L13 19"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
+const brooklynClubUrl =
+  "https://www.facebook.com/groups/brooklynbusinessclub";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -69,13 +32,11 @@ export async function generateMetadata({
 
   const title = t("home.title");
   const description = t("home.description");
-
   const canonical = locale === "en" ? "/" : "/ru";
 
   return {
     title,
     description,
-
     alternates: {
       canonical,
       languages: {
@@ -83,7 +44,6 @@ export async function generateMetadata({
         ru: "/ru",
       },
     },
-
     openGraph: {
       type: "website",
       siteName: "Brooklyn Business Club",
@@ -92,15 +52,75 @@ export async function generateMetadata({
       locale: locale === "ru" ? "ru_RU" : "en_US",
       url: canonical,
       images: [
-    {
-      url: "/BBCbot.jpg",
-      width: 1200,
-      height: 630,
-      alt: "Brooklyn Business Club",
-    },
-  ],
+        {
+          url: "/BBCbot.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Brooklyn Business Club",
+        },
+      ],
     },
   };
+}
+
+function ArrowUpRight() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 19L19 5M8 5H19V16"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowRight() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 12H20M13 5L20 12L13 19"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CommunityIcon() {
+  return (
+    <svg viewBox="0 0 80 70" fill="none" aria-hidden="true">
+      <circle cx="40" cy="16" r="10" />
+      <circle cx="14" cy="24" r="8" />
+      <circle cx="66" cy="24" r="8" />
+      <path d="M20 61V55C20 44 29 36 40 36C51 36 60 44 60 55V61" />
+      <path d="M2 58V52C2 43 8 36 17 35" />
+      <path d="M78 58V52C78 43 72 36 63 35" />
+    </svg>
+  );
+}
+
+function DiamondIcon() {
+  return (
+    <svg viewBox="0 0 80 70" fill="none" aria-hidden="true">
+      <path d="M15 8H65L77 25L40 65L3 25L15 8Z" />
+      <path d="M3 25H77M15 8L26 25L40 65L54 25L65 8" />
+    </svg>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <rect x="3" y="8" width="12" height="9" rx="1.5" />
+      <path d="M5.5 8V5.5A3.5 3.5 0 0 1 12.5 5.5V8" />
+      <circle cx="9" cy="12" r="1" />
+    </svg>
+  );
 }
 
 export default async function HomePage() {
@@ -108,88 +128,187 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* HERO + COMMUNITIES */}
+
       <section className={styles.hero}>
-        <div className={styles.heroShade} />
+        <div className={styles.heroBackground} />
+        <div className={styles.heroOverlay} />
 
-        <div className={`container ${styles.heroContent}`}>
-       
-          <h1>
-            {t("title")}
-          </h1>
+        <div className={`container ${styles.heroContainer}`}>
+          <div className={styles.heroIntro}>
+            <p className={styles.eyebrow}>
+              {t("eyebrow")}
+            </p>
 
-          <p className={styles.heroLead}>
-            {t("lead")}
+            <h1>
+              {t("title")}
+              <span>{t("subtitle")}</span>
+            </h1>
+
+            <p className={styles.heroLead}>
+              {t("lead")}
+            </p>
+
+            <div className={styles.heroAccent} />
+          </div>
+
+          <div className={styles.communityGrid} id="communities">
+            {/* OPEN COMMUNITY */}
+
+            <article className={styles.communityCard}>
+              <div className={styles.cardBackgroundOpen} />
+
+              <div className={styles.cardContent}>
+                <div className={styles.cardHeader}>
+                  <div className={styles.cardIcon}>
+                    <CommunityIcon />
+                  </div>
+
+                  <div className={styles.cardHeading}>
+                    <h2>{t("communities.open.title")}</h2>
+
+                    <span className={styles.cardBadge}>
+                      {t("communities.open.subtitle")}
+                    </span>
+                  </div>
+                </div>
+
+                <div className={styles.cardDescription}>
+                  <p>{t("communities.open.text")}</p>
+                  <p>{t("communities.open.details")}</p>
+                </div>
+
+                <a
+                  href={businessGroupUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.cardButton}
+                >
+                  <span>{t("communities.open.button")}</span>
+                  <ArrowUpRight />
+                </a>
+              </div>
+            </article>
+
+            {/* PRIVATE CLUB */}
+
+            <article
+              className={`${styles.communityCard} ${styles.privateCard}`}
+            >
+              <div className={styles.cardBackgroundClub} />
+
+              <div className={styles.cardContent}>
+                <div className={styles.cardHeader}>
+                  <div className={styles.cardIcon}>
+                    <DiamondIcon />
+                  </div>
+
+                  <div className={styles.cardHeading}>
+                    <h2>{t("communities.club.title")}</h2>
+
+                    <span className={styles.cardBadge}>
+                      <LockIcon />
+                      {t("communities.club.subtitle")}
+                    </span>
+                  </div>
+                </div>
+
+                <div className={styles.cardDescription}>
+                  <p>{t("communities.club.text")}</p>
+                  <p>{t("communities.club.details")}</p>
+                </div>
+
+                <Link
+                  href="/about"
+                  className={styles.cardButton}
+                >
+                  <span>{t("communities.club.button")}</span>
+                  <ArrowUpRight />
+                </Link>
+              </div>
+            </article>
+          </div>
+
+          <div className={styles.heroBottom}>
+            <span />
+            <p>
+              {t("heroNote")}
+            </p>
+            <span />
+          </div>
+        </div>
+      </section>
+
+      {/* BENEFITS */}
+
+      <section className={styles.benefits}>
+        <div className="container">
+          <div className={styles.sectionHeading}>
+            <p className={styles.eyebrow}>
+              {t("benefits.eyebrow")}
+            </p>
+
+            <h2>{t("benefits.title")}</h2>
+          </div>
+
+          <div className={styles.benefitsGrid}>
+            <article className={styles.feature}>
+              <span className={styles.featureIcon}>↗</span>
+              <h3>{t("benefits.connections.title")}</h3>
+              <p>{t("benefits.connections.text")}</p>
+            </article>
+
+            <article className={styles.feature}>
+              <span className={styles.featureIcon}>◇</span>
+              <h3>{t("benefits.experience.title")}</h3>
+              <p>{t("benefits.experience.text")}</p>
+            </article>
+
+            <article className={styles.feature}>
+              <span className={styles.featureIcon}>∞</span>
+              <h3>{t("benefits.opportunities.title")}</h3>
+              <p>{t("benefits.opportunities.text")}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL SECTION */}
+
+      <section className={styles.finalSection}>
+        <div className={`container ${styles.finalContent}`}>
+          <p className={styles.eyebrow}>
+            {t("final.eyebrow")}
+          </p>
+
+          <h2>{t("final.title")}</h2>
+
+          <p>{t("final.text")}</p>
+
+          <p className={styles.finalLead}>
+            {t("final.lead")}
           </p>
 
           <div className={styles.actions}>
-            <Link
-              className={`${styles.button} ${styles.buttonGold}`}
-              href="/about"
-            >
-              {t("aboutButton")} <ArrowUpRight />
-            </Link>
-
             <a
-              className={`${styles.button} ${styles.buttonOutline}`}
-              href={facebookUrl}
+              href={businessGroupUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className={styles.cardButton}
             >
-              {t("facebookButton")} <ArrowUpRight />
-            </a>
-          </div>
-        </div>
-
-        <div className={styles.heroNote}>
-          {t("heroNote")}
-        </div>
-      </section>
-
-      <section className={styles.introStrip}>
-        <div className={`container ${styles.introGrid}`}>
-          <div className={styles.feature}>
-            <span className={styles.featureIcon}>
+              {t("communities.open.button")}
               <ArrowUpRight />
-            </span>
-            <strong>{t("features.connections.title")}</strong>
-            <small>{t("features.connections.text")}</small>
-          </div>
+            </a>
 
-          <div className={styles.feature}>
-            <span className={styles.featureIcon}>◇</span>
-            <strong>{t("features.experience.title")}</strong>
-            <small>{t("features.experience.text")}</small>
-          </div>
-
-          <div className={styles.feature}>
-            <span className={styles.featureIcon}>∞</span>
-            <strong>{t("features.partnerships.title")}</strong>
-            <small>{t("features.partnerships.text")}</small>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.homeMeetups}>
-        <div className={`container ${styles.homeMeetupsInner}`}>
-          <div className={styles.meetupsContent}>
-            <p className={styles.eyebrow}>
-              {t("meetups.eyebrow")}
-            </p>
-
-            <h2>
-              {t("meetups.title")}
-            </h2>
-
-            <p className={styles.meetupsText}>
-              {t("meetups.text")}
-            </p>
-
-            <Link
-              className={styles.textLink}
-              href="/about"
+            <a
+              href={brooklynClubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.secondaryButton}
             >
-              {t("meetups.link")} <ArrowRight />
-            </Link>
+              {t("final.clubButton")}
+              <ArrowUpRight />
+            </a>
           </div>
         </div>
       </section>

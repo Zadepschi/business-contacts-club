@@ -139,7 +139,7 @@ npm install
 ### Environment Variables
 
 Create a `.env.local` file in the project root.
-NEXT_PUBLIC_FACEBOOK_GROUP_URL=https://www.facebook.com/groups/1549833390202202
+NEXT_PUBLIC_FACEBOOK_GROUP_URL=https://www.facebook.com/groups/businesspartnersusa
 
 The Facebook group URL is optional because the application includes a fallback URL.
 

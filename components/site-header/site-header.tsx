@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -11,8 +12,14 @@ export function SiteHeader() {
   const locale = useLocale();
   const t = useTranslations("Header");
 
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const nextLocale = locale === "en" ? "ru" : "en";
   const languageLabel = locale === "en" ? "RU" : "EN";
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
 
   const languageSwitcher = (
     <Link
@@ -29,14 +36,45 @@ export function SiteHeader() {
     </Link>
   );
 
+  const navigationItems = [
+    {
+      href: "/" as const,
+      label: t("home"),
+      active: pathname === "/",
+    },
+    {
+      href: "/about" as const,
+      label: t("about"),
+      active: pathname === "/about",
+    },
+    {
+      href: "/business-in-america" as const,
+      label: t("businessInAmerica"),
+      active: pathname === "/business-in-america",
+    },
+    {
+      href: "/join" as const,
+      label: t("join"),
+      active: pathname === "/join",
+    },
+    {
+      href: "/contact" as const,
+      label: t("contact"),
+      active: pathname === "/contact",
+    },
+  ];
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
+        {/* BRAND */}
+
         <div className={styles.brandRow}>
           <Link
             className={styles.brand}
             href="/"
             aria-label={t("homeLabel")}
+            onClick={closeMenu}
           >
             <Image
               src="/logo-club.png"
@@ -49,56 +87,62 @@ export function SiteHeader() {
 
             <span className={styles.divider} />
 
-<Image
-  src="/Brooklyn.png"
-  alt="Brooklyn Bridge Business Networking Club"
-  width={260}
-  height={80}
-  priority
-  className={styles.networkLogo}
-/>
+            <Image
+              src="/Brooklyn.png"
+              alt="Brooklyn Bridge Business Networking Club"
+              width={260}
+              height={80}
+              priority
+              className={styles.networkLogo}
+            />
           </Link>
 
-          <div className={styles.mobileLanguageSwitcher}>
-            {languageSwitcher}
+          {/* MOBILE CONTROLS */}
+
+          <div className={styles.mobileControls}>
+            <div className={styles.mobileLanguageSwitcher}>
+              {languageSwitcher}
+            </div>
+
+            <button
+              type="button"
+              className={`${styles.menuToggle} ${
+                isMenuOpen ? styles.menuToggleOpen : ""
+              }`}
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-label={
+                isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+              }
+              aria-expanded={isMenuOpen}
+              aria-controls="main-navigation"
+            >
+              <span />
+              <span />
+              <span />
+            </button>
           </div>
         </div>
 
+        {/* NAVIGATION */}
+
         <nav
-          className={styles.nav}
+          id="main-navigation"
+          className={`${styles.nav} ${
+            isMenuOpen ? styles.navOpen : ""
+          }`}
           aria-label={t("navigationLabel")}
         >
-          <Link
-            href="/"
-            className={pathname === "/" ? styles.active : ""}
-            aria-current={pathname === "/" ? "page" : undefined}
-          >
-            {t("home")}
-          </Link>
-
-          <Link
-            href="/about"
-            className={pathname === "/about" ? styles.active : ""}
-            aria-current={pathname === "/about" ? "page" : undefined}
-          >
-            {t("about")}
-          </Link>
-
-          <Link
-            href="/join"
-            className={pathname === "/join" ? styles.active : ""}
-            aria-current={pathname === "/join" ? "page" : undefined}
-          >
-            {t("join")}
-          </Link>
-
-          <Link
-            href="/contact"
-            className={pathname === "/contact" ? styles.active : ""}
-            aria-current={pathname === "/contact" ? "page" : undefined}
-          >
-            {t("contact")}
-          </Link>
+          {navigationItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={item.active ? styles.active : ""}
+              aria-current={item.active ? "page" : undefined}
+              onClick={closeMenu}
+            >
+              <span>{item.label}</span>
+            </Link>
+          ))}
 
           <div className={styles.desktopLanguageSwitcher}>
             {languageSwitcher}

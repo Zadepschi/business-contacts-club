@@ -18,34 +18,60 @@
     "description": "Contact Brooklyn Business Club, a business networking club in Brooklyn, New York. Connect with our community by phone, WhatsApp, Telegram or Facebook."
   }
   },
-  "Home": {
-    "eyebrow": "A Business Networking Community",
-    "title": "Business Networking Club",
-    "lead": "We meet, exchange experiences and build partnerships — in business and beyond.",
-    "aboutButton": "Discover the Club",
-    "facebookButton": "Facebook Group",
-    "heroNote": "Real Conversations. Meaningful Connections.",
-    "features": {
-      "connections": {
-        "title": "New Connections",
-        "text": "Expand your business network"
-      },
-      "experience": {
-        "title": "Shared Experience",
-        "text": "Exchange perspectives and ideas"
-      },
-      "partnerships": {
-        "title": "Partnerships",
-        "text": "Discover opportunities to collaborate"
-      }
+  
+"Home": {
+  "eyebrow": "Business Communities in America",
+  "title": "BUSINESS COMMUNITIES IN AMERICA",
+  "subtitle": "Business Connections. Real Opportunities.",
+  "lead": "We bring people together through two business communities: an open Facebook group for everyone interested in doing business in the USA, and a private club for established entrepreneurs.",
+  "communitiesButton": "Explore Our Communities",
+  "heroNote": "Business Connections. Real Opportunities.",
+  "communities": {
+    "eyebrow": "Find Your Community",
+    "title": "Our Communities",
+    "text": "Whether you are exploring business opportunities in America or already running a successful company, there is a community for you.",
+    "open": {
+      "label": "Open Facebook Community",
+      "title": "Business in America",
+      "subtitle": "An Open Community for Business Connections",
+      "text": "A public Facebook group for everyone interested in business and opportunities in the United States.",
+      "details": "Read business news, share announcements and advertising, and connect with potential partners, investors and new opportunities to grow your business.",
+      "button": "Join the Open Group"
     },
-    "meetups": {
-      "eyebrow": "We Meet Once a Month",
-      "title": "Business unites. Communication brings us closer.",
-      "text": "Restaurant dinners, sauna outings, sports and trips outside the city — we choose settings where it's easy to connect and enjoy time together.",
-      "link": "More About Our Gatherings"
+    "club": {
+      "label": "Private Entrepreneurs Club",
+      "title": "Brooklyn Business Club",
+      "subtitle": "A Private Club for Entrepreneurs",
+      "text": "A private business community for entrepreneurs running established businesses who want to exchange experience, discuss current challenges and build valuable professional relationships.",
+      "details": "Meet fellow business owners, share ideas and receive monthly invitations to informal networking gatherings in New York City.",
+      "button": "Discover the Club"
     }
   },
+  "benefits": {
+    "eyebrow": "The Value of Community",
+    "title": "Why Join Our Communities?",
+    "connections": {
+      "title": "New Connections",
+      "text": "Expand your professional network and meet people who share your interests."
+    },
+    "experience": {
+      "title": "Shared Experience",
+      "text": "Discuss current challenges, share knowledge and learn from other entrepreneurs."
+    },
+    "opportunities": {
+      "title": "New Opportunities",
+      "text": "Discover potential partners, business connections and opportunities for collaboration."
+    }
+  },
+  "final": {
+    "eyebrow": "More Than Just Business",
+    "title": "Strong Business Relationships Begin with Real Conversations.",
+    "text": "We believe that meaningful business relationships start with personal connections and live communication.",
+    "lead": "Whether you are exploring business in America or already managing a successful company, there is a community waiting for you.",
+    "clubButton": "Brooklyn Business Club"
+  }
+},
+
   "About": {
     "membership": {
   "label": "Club Membership",
@@ -155,9 +181,66 @@
     "english": "English",
     "russian": "Russian"
   },
+
+
+  "BusinessInAmerica": {
+    "metadataTitle": "Business in America | Open Business Community",
+    "metadataDescription": "Join Business in America, an open Facebook community for people interested in business in the United States. Share news, promote your services and connect with potential partners and investors.",
+    "eyebrow": "OPEN BUSINESS COMMUNITY",
+    "title": "Business in America",
+    "lead": "An open community for discovering business opportunities in the USA, sharing information and building valuable professional connections.",
+    "introEyebrow": "BUSINESS IN AMERICA",
+    "introTitle": "Welcome to Business in America Club",
+    "introText": "Business in America is an open Facebook community for everyone interested in business, entrepreneurship and professional connections in the United States. Do you run a business, look for new opportunities, offer services or want to find business partners? This is a place to connect, exchange information and make useful contacts.",
+    "benefitsEyebrow": "WHAT YOU WILL FIND IN OUR COMMUNITY",
+    "benefitsTitle": "Connect, Share and Discover",
+    "benefitsLead": "Keep up with business news, introduce your company, share announcements and meet people interested in cooperation and new projects.",
+    "benefits": [
+      {
+        "icon": "news",
+        "title": "Business News",
+        "text": "Follow current news, trends and developments in the business world across the United States."
+      },
+      {
+        "icon": "megaphone",
+        "title": "Advertising & Announcements",
+        "text": "Tell the community about your business, promote your services and share business announcements."
+      },
+      {
+        "icon": "handshake",
+        "title": "Partners & Investors",
+        "text": "Meet people interested in cooperation, investment and bringing business projects to life."
+      },
+      {
+        "icon": "message",
+        "title": "Business Networking",
+        "text": "Exchange ideas, get to know other group members and expand your professional network."
+      }
+    ],
+    "audienceEyebrow": "WHO IS THIS GROUP FOR?",
+    "audienceTitle": "Open to Everyone Interested in Business in the USA",
+    "audienceText": "The group is open to entrepreneurs, business owners, investors, professionals and anyone exploring opportunities to do business in America. You are welcome to join the conversation.",
+    "audienceItems": [
+      "Entrepreneurs and business owners",
+      "Investors and potential business partners",
+      "Professionals and service providers",
+      "People exploring business opportunities in the USA"
+    ],
+    "quote": "New business opportunities often begin with a conversation. Share your ideas, exchange experience and make new connections.",
+    "ctaEyebrow": "JOIN OUR FACEBOOK COMMUNITY",
+    "ctaTitle": "Become Part of Business in America",
+    "ctaText": "Join the community, share your ideas and discover new business connections in the United States.",
+    "ctaButton": "Join the Business in America Group",
+    "backLabel": "About Brooklyn Business Club"
+  },
+
+
+
+
 "Header": {
   "home": "Home",
-  "about": "About Us",
+  "businessInAmerica": "Business in America Club",
+  "about": "About BBC",
   "join": "How to Join",
   "contact": "Contact",
   "homeLabel": "Brooklyn Business Club — Home",

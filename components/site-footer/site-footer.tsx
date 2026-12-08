@@ -6,7 +6,7 @@ import styles from "./siteFooter.module.css";
 
 const facebookUrl =
   process.env.NEXT_PUBLIC_FACEBOOK_GROUP_URL ||
-  "https://www.facebook.com/groups/1549833390202202";
+  "https://www.facebook.com/groups/businesspartnersusa";
 
 function ArrowUpRight() {
   return (
