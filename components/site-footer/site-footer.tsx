@@ -5,8 +5,10 @@ import { Link } from "@/i18n/navigation";
 import styles from "./siteFooter.module.css";
 
 const facebookUrl =
-  process.env.NEXT_PUBLIC_FACEBOOK_GROUP_URL ||
-  "https://www.facebook.com/groups/businesspartnersusa";
+  process.env.NEXT_PUBLIC_FACEBOOK_GROUP_URL || "";
+
+const privateClubUrl =
+  process.env.NEXT_PUBLIC_PRIVATE_CLUB_URL || "";
 
 function ArrowUpRight() {
   return (
@@ -92,23 +94,38 @@ export async function SiteFooter() {
           </div>
 
           {/* COMMUNITY */}
-          <div className={styles.column}>
-            <h3 className={styles.heading}>
-              {t("community")}
-            </h3>
+         
+{/* COMMUNITY */}
+<div className={styles.column}>
+  <h3 className={styles.heading}>
+    {t("community")}
+  </h3>
 
-            <p>{t("tagline")}</p>
+  <p>{t("tagline")}</p>
 
-            <a
-              href={facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.facebook}
-            >
-              {t("facebook")}
-              <ArrowUpRight />
-            </a>
-          </div>
+  <a
+    href={facebookUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={styles.facebook}
+  >
+    Public Facebook Group
+    <ArrowUpRight />
+  </a>
+
+  {privateClubUrl && (
+    <a
+      href={privateClubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={styles.facebook}
+    >
+      Private Business Club
+      <ArrowUpRight />
+    </a>
+  )}
+</div>
+
 
          <div className={`${styles.column} ${styles.legalColumn}`}>
   <h3 className={styles.heading}>

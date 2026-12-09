@@ -44,7 +44,7 @@
       "subtitle": "A Private Club for Entrepreneurs",
       "text": "A private business community for entrepreneurs running established businesses who want to exchange experience, discuss current challenges and build valuable professional relationships.",
       "details": "Meet fellow business owners, share ideas and receive monthly invitations to informal networking gatherings in New York City.",
-      "button": "Discover the Club"
+      "button": "Join the Private Club"
     }
   },
   "benefits": {
@@ -113,7 +113,7 @@
   },
   "Join": {
     "eyebrow": "Join the Community",
-    "title": "How to Join",
+    "title": "How to Join Brooklyn Business Club",
     "lead": "Membership is open to business owners who are actively running a business. New members are welcomed after a personal introduction. This helps us maintain a strong community and make sure you'll enjoy connecting with fellow members.",
     "steps": [
       {
@@ -230,7 +230,7 @@
     "ctaEyebrow": "JOIN OUR FACEBOOK COMMUNITY",
     "ctaTitle": "Become Part of Business in America",
     "ctaText": "Join the community, share your ideas and discover new business connections in the United States.",
-    "ctaButton": "Join the Business in America Group",
+    "ctaButton": "Join the \"Business in America\" Group",
     "backLabel": "About Brooklyn Business Club"
   },
 
@@ -241,7 +241,7 @@
   "home": "Home",
   "businessInAmerica": "Business in America",
   "about": "Brooklyn Business Club",
-  "join": "How to Join",
+  "join": "How to Join BBC",
   "contact": "Contact",
   "homeLabel": "Brooklyn Business Club — Home",
   "navigationLabel": "Main navigation",

@@ -7,9 +7,8 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-const facebookUrl =
-  process.env.NEXT_PUBLIC_FACEBOOK_GROUP_URL ||
-  "https://www.facebook.com/groups/businesspartnersusa";
+const brooklynClubUrl =
+  process.env.NEXT_PUBLIC_PRIVATE_CLUB_URL || "";
 
 export async function generateMetadata({
   params,
@@ -105,7 +104,7 @@ export default async function JoinPage() {
 
           <a
             className={`button button--gold ${styles.shimmerButton}`}
-            href={facebookUrl}
+            href={brooklynClubUrl}
             target="_blank"
             rel="noopener noreferrer"
           >

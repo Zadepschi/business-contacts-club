@@ -39,15 +39,16 @@ export function SiteHeader() {
   // Home убран: переход на главную выполняется через логотип.
 
   const navigationItems = [
-    {
-      href: "/about" as const,
-      label: t("about"),
-      active: pathname === "/about",
-    },
+  
     {
       href: "/business-in-america" as const,
       label: t("businessInAmerica"),
       active: pathname === "/business-in-america",
+    },
+      {
+      href: "/about" as const,
+      label: t("about"),
+      active: pathname === "/about",
     },
     {
       href: "/join" as const,

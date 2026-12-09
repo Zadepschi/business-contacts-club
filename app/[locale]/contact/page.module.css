@@ -187,6 +187,55 @@
   outline-offset: 4px;
 }
 
+
+.facebookTextLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.facebookTextLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.facebookTextLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.facebookTextLinks a > svg:first-child {
+  width: 19px;
+  height: 19px;
+  color: #b18b4c;
+  flex-shrink: 0;
+}
+
+.facebookTextLinks a > svg:last-child {
+  width: 17px;
+  height: 17px;
+  color: #b18b4c;
+  flex-shrink: 0;
+}
+
+.facebookTextLinks a:hover {
+  color: #b18b4c;
+}
+.socialLinks {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .socialLinks a,
   .socialLinks a svg {

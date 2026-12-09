@@ -2,20 +2,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import styles from "./page.module.css";
 
+// FACEBOOK LINKS — ENV
 const businessGroupUrl =
-  "https://www.facebook.com/groups/businesspartnersusa";
+  process.env.NEXT_PUBLIC_FACEBOOK_GROUP_URL || "";
 
 const brooklynClubUrl =
-  "https://www.facebook.com/groups/brooklynbusinessclub";
+  process.env.NEXT_PUBLIC_PRIVATE_CLUB_URL || "";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
 
+// SEO METADATA
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
@@ -63,9 +64,14 @@ export async function generateMetadata({
   };
 }
 
+// ARROW UP RIGHT
 function ArrowUpRight() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
       <path
         d="M5 19L19 5M8 5H19V16"
         stroke="currentColor"
@@ -77,23 +83,14 @@ function ArrowUpRight() {
   );
 }
 
-function ArrowRight() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M4 12H20M13 5L20 12L13 19"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
+// COMMUNITY ICON
 function CommunityIcon() {
   return (
-    <svg viewBox="0 0 80 70" fill="none" aria-hidden="true">
+    <svg
+      viewBox="0 0 80 70"
+      fill="none"
+      aria-hidden="true"
+    >
       <circle cx="40" cy="16" r="10" />
       <circle cx="14" cy="24" r="8" />
       <circle cx="66" cy="24" r="8" />
@@ -104,18 +101,28 @@ function CommunityIcon() {
   );
 }
 
+// DIAMOND ICON
 function DiamondIcon() {
   return (
-    <svg viewBox="0 0 80 70" fill="none" aria-hidden="true">
+    <svg
+      viewBox="0 0 80 70"
+      fill="none"
+      aria-hidden="true"
+    >
       <path d="M15 8H65L77 25L40 65L3 25L15 8Z" />
       <path d="M3 25H77M15 8L26 25L40 65L54 25L65 8" />
     </svg>
   );
 }
 
+// LOCK ICON
 function LockIcon() {
   return (
-    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <svg
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+    >
       <rect x="3" y="8" width="12" height="9" rx="1.5" />
       <path d="M5.5 8V5.5A3.5 3.5 0 0 1 12.5 5.5V8" />
       <circle cx="9" cy="12" r="1" />
@@ -123,6 +130,7 @@ function LockIcon() {
   );
 }
 
+// HOME PAGE
 export default async function HomePage() {
   const t = await getTranslations("Home");
 
@@ -135,6 +143,9 @@ export default async function HomePage() {
         <div className={styles.heroOverlay} />
 
         <div className={`container ${styles.heroContainer}`}>
+
+          {/* HERO INTRO */}
+
           <div className={styles.heroIntro}>
             <p className={styles.eyebrow}>
               {t("eyebrow")}
@@ -152,20 +163,29 @@ export default async function HomePage() {
             <div className={styles.heroAccent} />
           </div>
 
-          <div className={styles.communityGrid} id="communities">
-            {/* OPEN COMMUNITY */}
+          {/* COMMUNITY CARDS */}
+
+          <div
+            className={styles.communityGrid}
+            id="communities"
+          >
+
+            {/* PUBLIC FACEBOOK GROUP */}
 
             <article className={styles.communityCard}>
               <div className={styles.cardBackgroundOpen} />
 
               <div className={styles.cardContent}>
+
                 <div className={styles.cardHeader}>
                   <div className={styles.cardIcon}>
                     <CommunityIcon />
                   </div>
 
                   <div className={styles.cardHeading}>
-                    <h2>{t("communities.open.title")}</h2>
+                    <h2>
+                      {t("communities.open.title")}
+                    </h2>
 
                     <span className={styles.cardBadge}>
                       {t("communities.open.subtitle")}
@@ -174,23 +194,38 @@ export default async function HomePage() {
                 </div>
 
                 <div className={styles.cardDescription}>
-                  <p>{t("communities.open.text")}</p>
-                  <p>{t("communities.open.details")}</p>
+                  <p>
+                    {t("communities.open.text")}
+                  </p>
+
+                  <p>
+                    {t("communities.open.details")}
+                  </p>
                 </div>
 
                 <a
-                  href={businessGroupUrl}
+                  href={businessGroupUrl || undefined}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.cardButton}
+                  aria-disabled={!businessGroupUrl}
+                  onClick={
+                    !businessGroupUrl
+                      ? (event) => event.preventDefault()
+                      : undefined
+                  }
                 >
-                  <span>{t("communities.open.button")}</span>
+                  <span>
+                    {t("communities.open.button")}
+                  </span>
+
                   <ArrowUpRight />
                 </a>
+
               </div>
             </article>
 
-            {/* PRIVATE CLUB */}
+            {/* PRIVATE BUSINESS CLUB */}
 
             <article
               className={`${styles.communityCard} ${styles.privateCard}`}
@@ -198,13 +233,16 @@ export default async function HomePage() {
               <div className={styles.cardBackgroundClub} />
 
               <div className={styles.cardContent}>
+
                 <div className={styles.cardHeader}>
                   <div className={styles.cardIcon}>
                     <DiamondIcon />
                   </div>
 
                   <div className={styles.cardHeading}>
-                    <h2>{t("communities.club.title")}</h2>
+                    <h2>
+                      {t("communities.club.title")}
+                    </h2>
 
                     <span className={styles.cardBadge}>
                       <LockIcon />
@@ -214,28 +252,51 @@ export default async function HomePage() {
                 </div>
 
                 <div className={styles.cardDescription}>
-                  <p>{t("communities.club.text")}</p>
-                  <p>{t("communities.club.details")}</p>
+                  <p>
+                    {t("communities.club.text")}
+                  </p>
+
+                  <p>
+                    {t("communities.club.details")}
+                  </p>
                 </div>
 
-                <Link
-                  href="/about"
+                <a
+                  href={brooklynClubUrl || undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={styles.cardButton}
+                  aria-disabled={!brooklynClubUrl}
+                  onClick={
+                    !brooklynClubUrl
+                      ? (event) => event.preventDefault()
+                      : undefined
+                  }
                 >
-                  <span>{t("communities.club.button")}</span>
+                  <span>
+                    {t("communities.club.button")}
+                  </span>
+
                   <ArrowUpRight />
-                </Link>
+                </a>
+
               </div>
             </article>
+
           </div>
+
+          {/* HERO BOTTOM */}
 
           <div className={styles.heroBottom}>
             <span />
+
             <p>
               {t("heroNote")}
             </p>
+
             <span />
           </div>
+
         </div>
       </section>
 
@@ -243,47 +304,80 @@ export default async function HomePage() {
 
       <section className={styles.benefits}>
         <div className="container">
+
           <div className={styles.sectionHeading}>
             <p className={styles.eyebrow}>
               {t("benefits.eyebrow")}
             </p>
 
-            <h2>{t("benefits.title")}</h2>
+            <h2>
+              {t("benefits.title")}
+            </h2>
           </div>
 
           <div className={styles.benefitsGrid}>
+
+            {/* CONNECTIONS */}
+
             <article className={styles.feature}>
               <span className={styles.featureIcon}>
-  <svg
-    className={styles.featureArrowSvg}
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden="true"
-  >
-    <path
-      d="M5 19L19 5M8 5H19V16"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-</span>
-              <h3>{t("benefits.connections.title")}</h3>
-              <p>{t("benefits.connections.text")}</p>
+                <svg
+                  className={styles.featureArrowSvg}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 19L19 5M8 5H19V16"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+
+              <h3>
+                {t("benefits.connections.title")}
+              </h3>
+
+              <p>
+                {t("benefits.connections.text")}
+              </p>
             </article>
 
-            <article className={styles.feature}>
-              <span className={styles.featureIcon}>◇</span>
-              <h3>{t("benefits.experience.title")}</h3>
-              <p>{t("benefits.experience.text")}</p>
-            </article>
+            {/* EXPERIENCE */}
 
             <article className={styles.feature}>
-              <span className={styles.featureIcon}>∞</span>
-              <h3>{t("benefits.opportunities.title")}</h3>
-              <p>{t("benefits.opportunities.text")}</p>
+              <span className={styles.featureIcon}>
+                ◇
+              </span>
+
+              <h3>
+                {t("benefits.experience.title")}
+              </h3>
+
+              <p>
+                {t("benefits.experience.text")}
+              </p>
             </article>
+
+            {/* OPPORTUNITIES */}
+
+            <article className={styles.feature}>
+              <span className={styles.featureIcon}>
+                ∞
+              </span>
+
+              <h3>
+                {t("benefits.opportunities.title")}
+              </h3>
+
+              <p>
+                {t("benefits.opportunities.text")}
+              </p>
+            </article>
+
           </div>
         </div>
       </section>
@@ -292,38 +386,59 @@ export default async function HomePage() {
 
       <section className={styles.finalSection}>
         <div className={`container ${styles.finalContent}`}>
+
           <p className={styles.eyebrow}>
             {t("final.eyebrow")}
           </p>
 
-          <h2>{t("final.title")}</h2>
+          <h2>
+            {t("final.title")}
+          </h2>
 
-          <p>{t("final.text")}</p>
+          <p>
+            {t("final.text")}
+          </p>
 
           <p className={styles.finalLead}>
             {t("final.lead")}
           </p>
 
+          {/* FINAL ACTIONS */}
+
           <div className={styles.actions}>
+
             <a
-              href={businessGroupUrl}
+              href={businessGroupUrl || undefined}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.cardButton}
+              aria-disabled={!businessGroupUrl}
+              onClick={
+                !businessGroupUrl
+                  ? (event) => event.preventDefault()
+                  : undefined
+              }
             >
               {t("communities.open.button")}
               <ArrowUpRight />
             </a>
 
             <a
-              href={brooklynClubUrl}
+              href={brooklynClubUrl || undefined}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.secondaryButton}
+              aria-disabled={!brooklynClubUrl}
+              onClick={
+                !brooklynClubUrl
+                  ? (event) => event.preventDefault()
+                  : undefined
+              }
             >
               {t("final.clubButton")}
               <ArrowUpRight />
             </a>
+
           </div>
         </div>
       </section>

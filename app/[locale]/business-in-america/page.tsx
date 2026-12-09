@@ -16,7 +16,7 @@ type Props = {
 };
 
 const facebookGroupUrl =
-  "https://www.facebook.com/groups/businesspartnersusa";
+  process.env.NEXT_PUBLIC_FACEBOOK_GROUP_URL || "";
 
 type Benefit = {
   icon: "news" | "megaphone" | "handshake" | "message";

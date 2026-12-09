@@ -57,7 +57,7 @@
   margin: 0 0 20px;
   color: #e9c46f;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.24em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -135,7 +135,7 @@
 .heroAccent {
   width: 130px;
   height: 4px;
-  border-radius: 5px;
+  border-radius: 2px;
   background: linear-gradient(
     90deg,
     #f4c65e,
@@ -162,7 +162,7 @@
   min-width: 0;
   min-height: 310px;
   overflow: hidden;
-  border: 2px solid #e8bb56;
+  border: 0.5px solid #ceb781;
   border-radius: 29px;
   background: #0c2947;
   box-shadow:
@@ -249,8 +249,8 @@
   width: 75px;
   height: 65px;
   overflow: visible;
-  stroke: #f2bd49;
-  stroke-width: 3;
+  stroke: #eecf8d;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -268,7 +268,7 @@
   color: #fff;
   font-family: "Montserrat", Arial, sans-serif;
   font-size: clamp(22px, 2.2vw, 32px);
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -286,7 +286,7 @@
   border-radius: 999px;
 
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -336,7 +336,7 @@
   );
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.17);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   text-align: center;
   text-decoration: none;
@@ -433,7 +433,7 @@
   color: #fff;
   font-family: "Montserrat", Arial, sans-serif;
   font-size: clamp(30px, 4vw, 44px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -497,7 +497,7 @@
   color: #fff;
   font-family: "Montserrat", Arial, sans-serif;
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .feature p {
@@ -541,7 +541,7 @@
   color: #fff;
   font-family: "Montserrat", Arial, sans-serif;
   font-size: clamp(32px, 4vw, 48px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -555,7 +555,7 @@
 
 .finalSection .finalLead {
   color: #edc56d;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .actions {
@@ -579,7 +579,7 @@
   color: #f8e3b4;
   background: rgba(7, 27, 47, 0.55);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   transition:
     background 0.25s ease,
@@ -865,7 +865,7 @@
   );
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.17);
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   text-align: center;
   text-decoration: none;
