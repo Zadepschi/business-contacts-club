@@ -203,24 +203,31 @@ export default async function HomePage() {
                   </p>
                 </div>
 
-                <a
-                  href={businessGroupUrl || undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.cardButton}
-                  aria-disabled={!businessGroupUrl}
-                  onClick={
-                    !businessGroupUrl
-                      ? (event) => event.preventDefault()
-                      : undefined
-                  }
-                >
-                  <span>
-                    {t("communities.open.button")}
-                  </span>
+                {businessGroupUrl ? (
+                  <a
+                    href={businessGroupUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.cardButton}
+                  >
+                    <span>
+                      {t("communities.open.button")}
+                    </span>
 
-                  <ArrowUpRight />
-                </a>
+                    <ArrowUpRight />
+                  </a>
+                ) : (
+                  <span
+                    className={styles.cardButton}
+                    aria-disabled="true"
+                  >
+                    <span>
+                      {t("communities.open.button")}
+                    </span>
+
+                    <ArrowUpRight />
+                  </span>
+                )}
 
               </div>
             </article>
@@ -261,24 +268,31 @@ export default async function HomePage() {
                   </p>
                 </div>
 
-                <a
-                  href={brooklynClubUrl || undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.cardButton}
-                  aria-disabled={!brooklynClubUrl}
-                  onClick={
-                    !brooklynClubUrl
-                      ? (event) => event.preventDefault()
-                      : undefined
-                  }
-                >
-                  <span>
-                    {t("communities.club.button")}
-                  </span>
+                {brooklynClubUrl ? (
+                  <a
+                    href={brooklynClubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.cardButton}
+                  >
+                    <span>
+                      {t("communities.club.button")}
+                    </span>
 
-                  <ArrowUpRight />
-                </a>
+                    <ArrowUpRight />
+                  </a>
+                ) : (
+                  <span
+                    className={styles.cardButton}
+                    aria-disabled="true"
+                  >
+                    <span>
+                      {t("communities.club.button")}
+                    </span>
+
+                    <ArrowUpRight />
+                  </span>
+                )}
 
               </div>
             </article>
@@ -407,37 +421,45 @@ export default async function HomePage() {
 
           <div className={styles.actions}>
 
-            <a
-              href={businessGroupUrl || undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.cardButton}
-              aria-disabled={!businessGroupUrl}
-              onClick={
-                !businessGroupUrl
-                  ? (event) => event.preventDefault()
-                  : undefined
-              }
-            >
-              {t("communities.open.button")}
-              <ArrowUpRight />
-            </a>
+            {businessGroupUrl ? (
+              <a
+                href={businessGroupUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.cardButton}
+              >
+                {t("communities.open.button")}
+                <ArrowUpRight />
+              </a>
+            ) : (
+              <span
+                className={styles.cardButton}
+                aria-disabled="true"
+              >
+                {t("communities.open.button")}
+                <ArrowUpRight />
+              </span>
+            )}
 
-            <a
-              href={brooklynClubUrl || undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.secondaryButton}
-              aria-disabled={!brooklynClubUrl}
-              onClick={
-                !brooklynClubUrl
-                  ? (event) => event.preventDefault()
-                  : undefined
-              }
-            >
-              {t("final.clubButton")}
-              <ArrowUpRight />
-            </a>
+            {brooklynClubUrl ? (
+              <a
+                href={brooklynClubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.secondaryButton}
+              >
+                {t("final.clubButton")}
+                <ArrowUpRight />
+              </a>
+            ) : (
+              <span
+                className={styles.secondaryButton}
+                aria-disabled="true"
+              >
+                {t("final.clubButton")}
+                <ArrowUpRight />
+              </span>
+            )}
 
           </div>
         </div>
